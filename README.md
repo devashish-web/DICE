@@ -15,12 +15,12 @@ The experiments in this repository were run with the following environment:
 To reproduce the reported results, run:
 
 ```bash
-python main.py --fed_algorithm CDRA --dataset cora --cdra_min_upload_support 10 --cdra_margin_normalization median_abs --seed 0 --dirichlet_alpha 0.01
+python main.py --fed_algorithm DICE --dataset cora --seed 0 --dirichlet_alpha 0.01
 ```
 
 The `--fed_algorithm` argument can be changed to run other baseline methods. The available algorithms are implemented in the `algorithm/` folder.
 
-The `--dataset` argument can also be changed depending on the dataset. For example, the command above runs CDRA on the Cora dataset.
+The `--dataset` argument can also be changed depending on the dataset. For example, the command above runs DICE on the Cora dataset.
 
 The reported results in the paper are obtained using three random seeds:
 
@@ -30,12 +30,12 @@ The reported results in the paper are obtained using three random seeds:
 --seed 2
 ```
 
-For example, to run CDRA on Cora with all three seeds:
+For example, to run DICE on Cora with all three seeds:
 
 ```bash
-python main.py --fed_algorithm CDRA --dataset cora --cdra_min_upload_support 10 --cdra_margin_normalization median_abs --seed 0 --dirichlet_alpha 0.01
-python main.py --fed_algorithm CDRA --dataset cora --cdra_min_upload_support 10 --cdra_margin_normalization median_abs --seed 1 --dirichlet_alpha 0.01
-python main.py --fed_algorithm CDRA --dataset cora --cdra_min_upload_support 10 --cdra_margin_normalization median_abs --seed 2 --dirichlet_alpha 0.01
+python main.py --fed_algorithm DICE --dataset cora --seed 0 --dirichlet_alpha 0.01
+python main.py --fed_algorithm DICE --dataset cora --seed 1 --dirichlet_alpha 0.01
+python main.py --fed_algorithm DICE --dataset cora --seed 2 --dirichlet_alpha 0.01
 ```
 
 ## Running Baselines
@@ -102,33 +102,16 @@ python main.py --fed_algorithm GHOST --dataset ogbn-arxiv --seed 0 --f_scale 1e-
 
 ## Running Ablation Studies
 
-To run the CDRA ablation study, use:
+To run the DICE ablation study, use:
 
 ```bash
-python main.py --fed_algorithm CDRA --dataset cora --cdra_min_upload_support 10 --cdra_margin_normalization median_abs --cdra_ablation full --seed 0 --dirichlet_alpha 0.01
+python main.py --fed_algorithm DICE --dataset cora --seed 0 --dirichlet_alpha 0.01 --dice_eval_all
 ```
 
-The following ablation options are available.
-```python
-parser.add_argument(
-    "--cdra_ablation",
-    type=str,
-    default="full",
-    choices=[
-        "uniform",
-        "size_only",
-        "support_only",
-        "diffusion_only",
-        "global_cdra",
-        "cdra_without_loo",
-        "full",
-    ],
-)
-```
 
 ## Notes
 
 - Change `--dataset cora` to run experiments on another dataset.
-- Change `--fed_algorithm CDRA` to run another baseline implemented in the `algorithm/` folder.
+- Change `--fed_algorithm DICE` to run another baseline implemented in the `algorithm/` folder.
 - All reported results should be reproduced using seeds `0, 1, 2`.
 - For OASIS and GHOST, dataset-specific hyperparameters should be selected by commenting or uncommenting the corresponding settings in their configuration files.
