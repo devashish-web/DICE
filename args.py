@@ -197,43 +197,13 @@ parser.add_argument("--fedsd2c_log_every", type=int, default=10)
 
 
 parser.add_argument(
-    "--cdra_ablation",
+    "--dice_ablation",
     type=str,
     default="full",
-    choices=[
-        "uniform",
-        "size_only",
-        "support_only",
-        "diffusion_only",
-        "global_cdra",
-        "cdra_without_loo",
-        "full",
-    ],
+    choices=["full", "uniform", "ensemble_debias"],
 )
-
-parser.add_argument("--cdra_diffusion_hops", type=int, default=3)
-parser.add_argument("--cdra_min_upload_support", type=int, default=1)
-parser.add_argument("--cdra_leave_one_out", type=str2bool, default=True)
-
-parser.add_argument("--cdra_diffusion_temp", type=float, default=1.5)
-parser.add_argument("--cdra_diffusion_margin_coef", type=float, default=1.0)
-parser.add_argument(
-    "--cdra_margin_normalization",
-    type=str,
-    default="median_abs",
-    choices=["none", "median_abs", "q90_abs", "std"],
-)
-parser.add_argument("--cdra_logit_clip", type=float, default=20.0)
-
-parser.add_argument("--cdra_support_gamma", type=float, default=0.5)
-parser.add_argument("--cdra_min_support_floor", type=float, default=0.05)
-parser.add_argument("--cdra_use_size_prior", type=str2bool, default=True)
-parser.add_argument("--cdra_use_support_prior", type=str2bool, default=True)
-
-parser.add_argument("--cdra_global_temp", type=float, default=1.5)
-parser.add_argument("--cdra_weight_floor", type=float, default=0.02)
-parser.add_argument("--cdra_classwise_blend", type=float, default=0.80)
-parser.add_argument("--cdra_verbose", type=str2bool, default=True)
+parser.add_argument("--dice_smoothing", type=float, default=0.05)
+parser.add_argument("--dice_eval_all", action="store_true")
 
 args = parser.parse_args()
 
